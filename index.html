@@ -356,7 +356,9 @@ $('sndb').onclick=()=>{sndOn=!sndOn;ls.set('snd',sndOn);drawSnd();toast(sndOn?'�
 // ===== お祝いポップアップ =====
 let q=[];
 // 着いたのにまだお祝いしていない名所があれば、ほかの画面が閉じたところで必ず出す
-setInterval(()=>{if(live&&!gliding&&!pend&&!document.hidden&&!document.querySelector('dialog[open]')&&shown>=Math.min(D.tot,GOAL)-.01)celebrate()},900);
+// 開いたまま日付が変わったら、その日の内容で描きなおす（1月1日に練習の距離が0kmへ切りかわる）
+let day=today();
+setInterval(()=>{if(!live||gliding||pend||document.hidden||document.querySelector('dialog[open]'))return;if(day!==today()){day=today();render(true);return}if(shown>=Math.min(D.tot,GOAL)-.01)celebrate()},900);
 function celebrate(fresh){if(!live)return;const key=demo?'dseen':today()<START?'seenp':'seen';let seen=demo?(S.seen||=[]):ls.get(key,null);const got=SPOTS.slice(0,D.n).map(s=>s.id);
  if(seen===null){seen=got.slice(0,-1)}
  seen=seen.filter(i=>got.includes(i));const put=()=>demo?S.seen=seen:ls.set(key,seen);put();
