@@ -254,8 +254,22 @@ function setZoom(z,box){zoom=z;$('hero').classList.toggle('zoom',z);$('zt').text
 $('zt').onclick=()=>setZoom(!zoom);
 const zb=f=>()=>{const w=Math.max(90,vb[2]*f);if(w>=fullBox()[2]*.95)return setZoom(false);const c=zoom?[vb[0]+vb[2]/2,vb[1]+vb[3]/2]:at(shown),h=w*vb[3]/vb[2];setZoom(true,[c[0]-w/2,c[1]-h/2,w,h])};
 $('zin').onclick=zb(.6);$('zout').onclick=zb(1.660);
-{let p=null,mv=0;const m=$('map');m.onpointerdown=e=>{mv=0;p=[e.clientX,e.clientY];};
- m.onpointermove=e=>{if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];mv+=Math.abs(dx)+Math.abs(dy);if(!zoom||mv<4)return;if(!m.hasPointerCapture(e.pointerId))m.setPointerCapture(e.pointerId);const u=vb[2]/m.clientWidth;vb=[vb[0]-dx*u,vb[1]-dy*u,vb[2],vb[3]];p=[e.clientX,e.clientY];draw()};
+// 地図が画面の外へ行ってしまわないように、中心を日本のあたりにとどめる
+const keep=([x,y,W,H])=>[Math.max(-W/2,Math.min(GEO.W-W/2,x)),Math.max(-H/2,Math.min(GEO.H-H/2,y)),W,H];
+{let p=null,mv=0;const m=$('map');
+ // 2本指：広げると拡大、つまむと縮小。指のあいだの場所を中心にする
+ let g=null;const hero=$('hero');const two=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2,Math.max(20,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY))];
+ const zoomAt=(W,mx,my,cx,cy)=>{const b=m.getBoundingClientRect(),F=fullBox();W=Math.max(90,Math.min(F[2],W));const H=W*b.height/b.width;vb=keep([mx-(cx-b.left)/b.width*W,my-(cy-b.top)/b.height*H,W,H]);if(!zoom){zoom=true;$('hero').classList.add('zoom');$('zt').textContent='日本全体'}draw()};
+ const spotAt=(cx,cy)=>{const b=m.getBoundingClientRect();return[vb[0]+(cx-b.left)/b.width*vb[2],vb[1]+(cy-b.top)/b.height*vb[3]]};
+ const settle=()=>{if(zoom&&vb[2]>=fullBox()[2]*.95)setZoom(false)};
+ hero.addEventListener('touchstart',e=>{if(e.touches.length!==2||gliding)return;e.preventDefault();p=null;const[x,y,d]=two(e.touches);g={d,w:vb[2],at:spotAt(x,y)}},{passive:false});
+ hero.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();if(!g||e.touches.length!==2)return;p=null;mv=99;const[x,y,d]=two(e.touches);zoomAt(g.w*g.d/d,...g.at,x,y)},{passive:false});
+ const off=e=>{if(!g||e.touches.length>1)return;g=null;mv=99;if(e.touches.length)p=[e.touches[0].clientX,e.touches[0].clientY];else p=null;settle()};hero.addEventListener('touchend',off);hero.addEventListener('touchcancel',off);
+ for(const n of['gesturestart','gesturechange'])hero.addEventListener(n,e=>e.preventDefault(),{passive:false});
+ // パソコンのトラックパッドのピンチ（Ctrl＋ホイールも同じ）
+ let wt=0;m.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();if(gliding)return;zoomAt(vb[2]*Math.exp(Math.max(-50,Math.min(50,e.deltaY))*.01),...spotAt(e.clientX,e.clientY),e.clientX,e.clientY);clearTimeout(wt);wt=setTimeout(settle,250)},{passive:false});
+m.onpointerdown=e=>{mv=0;p=[e.clientX,e.clientY];};
+ m.onpointermove=e=>{if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];mv+=Math.abs(dx)+Math.abs(dy);if(!zoom||mv<4)return;if(!m.hasPointerCapture(e.pointerId))m.setPointerCapture(e.pointerId);const u=vb[2]/m.clientWidth;vb=keep([vb[0]-dx*u,vb[1]-dy*u,vb[2],vb[3]]);p=[e.clientX,e.clientY];draw()};
  m.onpointerup=m.onpointercancel=()=>p=null;m.onclick=e=>{const g=e.target.closest('.spot');if(g&&mv<10)openSpot(g.dataset.s)}}
 let lastW=0;const ro=new ResizeObserver(()=>{const w=$('map').clientWidth;if(!w)return;vb=zoom?nearBox(shown):fullBox();lastW=w;draw()});ro.observe($('map'));
 
