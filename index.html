@@ -287,7 +287,7 @@ function render(first){D=derive();const t=D.tot,nx=SPOTS[D.n],n=D.act.length,now
  const wp=PLAN.find(w=>now>=w.s&&now<=w.t),due=now<START?0:wp?wp.from+(wp.km-wp.from)*(days(wp.s,now)+1)/(days(wp.s,wp.t)+1):GOAL,df=t-due;
  $('pace').textContent=now<START&&!demo?`練習中　スタートまで あと${days(now,START)}日`:demo||t>=GOAL||now<START?'':df>=0?`予定より ${f1(df)}km先にいます`:`予定の位置まで ${f1(-df)}km`;
  const empty=live&&!demo&&(!n||!D.runs.length);$('start').hidden=!empty;
- if(empty)$('start').innerHTML=`<h2>${!n?'まずはメンバーを登録しよう':now<START?'練習で記録してみよう':'最初の1kmを記録しよう'}</h2><p>${!n?'おとなもこどもも、ひとりずつ自分のページと目標距離をもてます。':now<START?`いまは練習期間です。${jd(START)}になると、練習の記録は自動で外れて0kmからスタートします。`:`いま${n}人が登録ずみ。${jd(END)}に宗谷岬へゴールするには、チームで1日およそ16km、24人なら1人1日0.7kmくらいです。`}</p><div class="row"><button data-act="add">メンバーを追加</button><button data-act="demo">おためしで動きを見る</button></div>`;
+ if(empty)$('start').innerHTML=`<h2>${!n?'まずはメンバーを登録しよう':now<START?'練習で記録してみよう':'最初の1kmを記録しよう'}</h2><p>${!n?'おとなもこどもも、ひとりずつ自分のページと目標距離をもてます。':now<START?`いまは練習期間です。${jd(START)}になると、練習の記録は自動で外れて0kmからスタートします。`:`いま${n}人が登録ずみ。${jd(END)}に宗谷岬へゴールするには、チームで1日およそ16km、24人なら1人1日0.7kmくらいです。`}</p><div class="row"><button data-act="add">メンバーを追加</button></div>`;
  const rec=[...D.runs].reverse();$('feed').innerHTML=rec.slice(0,feedN).map(r=>runRow(r)).join('')||'<p class="mute" style="padding:16px 0">まだ記録はありません。走ったら「走った！」から記録してください。</p>';$('more').hidden=rec.length<=feedN;
  const wk=iso(new Date(Date.now()-6*864e5)),w=D.runs.filter(r=>r.d>=wk&&r.d<=now);
  const prefs=new Set(GEO.seg.filter(s=>s[0]<=t&&t>0&&s[1]!=='津軽海峡').map(s=>s[1])).size;
