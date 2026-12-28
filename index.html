@@ -6,7 +6,10 @@
 <meta property="og:type" content="website"><meta property="og:title" content="APEX 日本縦断ラン"><meta property="og:site_name" content="APEX 日本縦断ラン"><meta property="og:description" content="みんなで走って、鹿児島・佐多岬から北海道・宗谷岬へ。チームAPEXの3,000km日本縦断チャレンジ！"><meta property="og:url" content="https://apex-run-japan.github.io/"><meta property="og:image" content="https://apex-run-japan.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a7fc2"><meta name="robots" content="noindex">
-<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="APEX">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon-192.png" sizes="192x192"><script>
+// Android だけ manifest を使う。iPhone は合言葉つきの今のアドレスをそのままホーム画面に入れるため使わない
+if(/Android/i.test(navigator.userAgent)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.append(l)}
+</script><meta name="apple-mobile-web-app-title" content="APEX">
 <link rel="preload" as="image" href="chars.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -456,7 +459,7 @@ async function openTeam(code){$('gate').hidden=true;try{use(await fireStore(wind
 $('fgate').onsubmit=e=>{e.preventDefault();const c=$('codei').value.trim();if(!/^[\w-]{6,80}$/.test(c))return gate('合言葉を確認してください（半角の英数字とハイフン）');ls.set('code',c);try{history.replaceState(null,'','#k='+c)}catch{}location.reload()};
 D=derive();render(true);show('map');
 (async()=>{
- if(window.APEX_FIREBASE){const h=location.hash.match(/^#k=([\w-]{6,80})$/);const c=h?h[1]:ls.get('code',null);if(!c)return gate();ls.set('code',c);return openTeam(c)}
+ if(window.APEX_FIREBASE){const h=location.hash.match(/^#k=([\w-]{6,80})$/);const c=h?h[1]:ls.get('code',null);if(!c)return gate();ls.set('code',c);if(!h)try{history.replaceState(null,'','#k='+c)}catch{}return openTeam(c)}
  const db=window.claude?.use?await window.claude.use('db'):null;
  if(db){if(!demo)use(claudeStore(db));else real.store=claudeStore(db)}
  else if(!demo){$('where').textContent='保存先につながっていません';$('next').textContent='';$('start').hidden=false;$('start').innerHTML='<h2>いまは記録を保存できません</h2><p>Claudeにログインして開くと記録できます。動きだけなら、おためしで見られます。</p><div class="row"><button data-act="demo">おためしで動きを見る</button></div>'}
