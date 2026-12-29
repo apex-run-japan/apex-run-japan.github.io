@@ -67,13 +67,13 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}#stats div{line-height:1.3}#stats .num{font-size:clamp(22px,6vw,30px);display:block}
 #week{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;border-radius:24px;padding:18px 20px;color:#fff}#week .num{font-size:clamp(26px,7vw,40px);line-height:1.15}#week .st{width:clamp(104px,28vw,150px)}#week .tr{grid-column:1/-1;height:14px;border-radius:99px;background:#ffffff4d;overflow:hidden}#week .tr i{display:block;height:100%;background:#fff}#week p{font-weight:700}
 #lookc{grid-column:1/-1;display:grid;grid-template-columns:clamp(84px,23vw,132px) minmax(0,1fr);gap:14px;align-items:center;background:var(--sea);color:#fff;border-radius:24px;padding:12px 20px 12px 10px}#lookc p{font-weight:700}#lookc h2{line-height:1.25;font-size:clamp(15px,4.300vw,22px)}#lookc span{display:inline-block}@media(min-width:860px){#under{grid-template-columns:repeat(12,minmax(0,1fr))!important}#under>*{grid-column:span 5}#under>#start,#under>#plan{grid-column:1/-1}#under>#week,#under>#lookc{grid-column:span 6}#under>#fd{grid-column:span 7}#under>#lookc:nth-child(3){align-self:stretch}#week[hidden]+#lookc{grid-column:1/-1!important}}
-#meet{grid-column:1/-1!important;background:#0f7a55;color:#fff;border-radius:24px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}#meet.near{background:var(--yel);color:#2b2200}#meet p{font-weight:700}#meet h2{font-size:clamp(20px,5.600vw,26px)}#meet span{display:inline-block}#meet button{background:#fff;color:#10273a}#meet.near button{background:#2b2200;color:#fff}
+#meet{grid-column:1/-1!important;text-align:center;color:var(--mute);font-size:14px}#meet span{display:inline-block}
 #plan{grid-column:1/-1}#pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;margin-top:14px;align-items:start}.mo{border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.mo h3{color:#fff;font-size:16px;padding:8px 14px}.mo button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;width:100%;border-radius:0;background:none;padding:7px 14px;text-align:start;align-items:center;font-weight:700;border-top:1px solid var(--line);line-height:1.35}.mo button.cur{background:light-dark(#fff3b8,#4a4110)}.mo .st{width:38px;margin-left:-2px}.mo .o{width:26px;height:26px;margin:4px;border-radius:50%;border:2px dashed var(--line)}.mo small{color:var(--mute);font-size:13px;font-weight:500}.mo .k{text-align:end}</style>
 <div class="wrap" id="under">
-<div id="start" hidden></div><div id="meet" hidden></div><div id="week" hidden></div><div id="lookc" class="still"></div>
+<div id="start" hidden></div><div id="week" hidden></div><div id="lookc" class="still"></div>
 <div id="fd"><h2>みんなの走り</h2><div id="feed"></div><button id="more" class="ghost" hidden style="margin-top:14px">もっと見る</button></div>
 <div><h2>いまのAPEX</h2><div id="stats"></div><div id="made"></div><h2 style="margin-top:32px">最近着いたところ</h2><div id="arrs"></div></div>
-<div id="plan"><h2>27週のけいかく</h2><div id="pls"></div></div>
+<div id="plan"><h2>27週のけいかく</h2><div id="pls"></div></div><p id="meet" hidden></p>
 </div>
 </section>
 
@@ -113,7 +113,6 @@ dialog{border:0;border-radius:28px;padding:22px;width:min(480px,calc(100vw - 24p
 #crop canvas{display:block;width:min(260px,66vw);aspect-ratio:1;border-radius:50%;margin:auto;touch-action:none;cursor:grab;background:var(--line)}#zm{padding:0;border:0;min-height:44px;accent-color:var(--red)}.filebtn{background:var(--red);color:#fff;border-radius:99px;min-height:50px;display:grid;place-content:center;cursor:pointer;position:relative}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;height:100%}.filebtn:focus-within{outline:3px solid var(--yel);outline-offset:2px}.ics{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.ics button{padding:0;min-height:0;border-radius:50%;background:none}.ics .av{width:62px;height:62px}.ics button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
 #pop{width:min(440px,calc(100vw - 24px));text-align:center;overflow:hidden auto;padding:0;background:var(--yel);color:#2b2200}#pop.a{background:#e8391d;color:#fff}#pop.q{background:#dfe8f2;color:#25344a}#pop .in{padding:26px 22px 22px;position:relative;z-index:2;display:grid;gap:10px;justify-items:center}#pop h2{font-size:clamp(26px,7.500vw,34px);line-height:1.2}#pop .tag{font-weight:900;font-size:16px}#pop p{font-weight:700;line-height:1.65}#pop button{background:#10273a;color:#fff;font-size:18px;font-weight:900;min-height:54px;padding:8px 30px}#pop .sub{background:none;color:inherit;font-size:15px;min-height:44px;text-decoration:underline}
 #dmeet{background:var(--yel);color:#2b2200;text-align:center}#dmeet h2{font-size:clamp(26px,7.500vw,34px);line-height:1.25}#dmeet p{font-weight:700;line-height:1.65}#dmeet span{display:inline-block}#dmeet .gap{justify-items:center}#dmeet button{background:#10273a;color:#fff;font-size:18px;font-weight:900;min-height:54px;padding:8px 30px}#dmeet .avs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-#dcal ul{list-style:none;margin:0;padding:0}#dcal li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--line);font-weight:700}#dcal a{white-space:nowrap;flex:none;display:grid;place-content:center;min-height:44px;border-radius:99px;padding:4px 18px;background:var(--red);color:#fff;font-weight:900;text-decoration:none}#dcal a.w{min-height:54px;font-size:17px}#dcal .past{opacity:.5}
 #slot{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;background:#fff;position:relative;box-shadow:inset 0 0 0 4px #10273a22}#slot::before{content:"スタンプ";position:absolute;inset:0;display:grid;place-content:center;color:#10273a66;font-weight:900}#slot.on{background:none;box-shadow:none}#slot.on::before{content:none}#slot .st{animation:slam .5s cubic-bezier(.2,1.600,.4,1) both;--paper:#fff}@keyframes slam{0%{transform:scale(2.600) rotate(-24deg);opacity:0}55%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
 #pop.q #slot .st{animation:fade 1.200s both}@keyframes fade{from{opacity:0}}
 .cf{position:absolute;top:-20px;width:11px;height:16px;z-index:1;border-radius:2px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(780px) rotate(900deg)}}.cn{position:absolute;left:50%;top:38%;width:12px;height:16px;z-index:3;border-radius:2px;pointer-events:none;animation:cn 1.500s cubic-bezier(.12,.7,.3,1) both}@keyframes cn{0%{transform:translate(0,0) scale(.3)}55%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
@@ -137,7 +136,7 @@ dialog{border:0;border-radius:28px;padding:22px;width:min(480px,calc(100vw - 24p
 <div id="icos"><label class="filebtn">写真をえらぶ<input type="file" id="fpic" accept="image/*"></label><span class="lab" style="margin-top:18px">走る人</span><div id="ic1" class="ics"></div><span class="lab" style="margin-top:14px">出会ったご当地ランナー</span><div id="ic2" class="ics"></div></div>
 <p id="icoerr" class="err" role="alert"></p><button class="ghost" data-close>とじる</button></div></dialog>
 <dialog id="dspot" aria-label="スポットの紹介"><div id="spotin" class="gap" style="justify-items:center;text-align:center"></div></dialog>
-<dialog id="pop" aria-label="到着のお祝い"></dialog><dialog id="dmeet" aria-label="みんなで走る日のお知らせ"></dialog><dialog id="dcal" aria-label="みんなで走る日の日程"></dialog>
+<dialog id="pop" aria-label="到着のお祝い"></dialog><dialog id="dmeet" aria-label="みんなで走る日のお知らせ"></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="gate" hidden><form id="fgate"><h1 style="font-size:30px;line-height:1.3">APEX 日本縦断ラン</h1><label>チームの合言葉<input id="codei" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p id="gerr" role="alert" style="font-weight:700"></p><button class="go">入る</button></form></div>
 
@@ -389,15 +388,12 @@ let day=today();
 // ===== みんなで走る日（毎月1回、日曜の朝） =====
 const MEETS=['2027-01-31','2027-02-28','2027-03-28','2027-04-25','2027-05-30','2027-06-27','2027-07-04'];
 const inDays=d=>Math.round((dt(d)-dt(today()))/864e5),nextMeet=()=>MEETS.find(d=>inDays(d)>=0);
-function drawMeet(){const d=nextMeet(),n=d&&inDays(d),e=$('meet');e.hidden=!d||!live&&!demo;if(!d)return;e.className=n<2?'near':'';
+function drawMeet(){const d=nextMeet(),n=d&&inDays(d),e=$('meet');e.hidden=!d||!live&&!demo;if(!d)return;
  const ran=new Set(D.runs.filter(r=>r.d===d).map(r=>r.m)).size;
- e.innerHTML=`<div><p>みんなで走る日</p><h2>${n===0?'<span>きょうの朝、</span><span>みんなで走ろう！</span>':n===1?`<span>あしたの朝、</span><span>みんなで走ろう！</span>`:`<span>次は ${jd(d)}の朝</span>`}</h2><p>${n===0?ran?`きょう走った人　${ran}人`:'それぞれの場所から、同じ朝に':n===1?`${jd(d)}　<span>それぞれの場所から</span>`:`あと${n}日`}</p></div><button data-act="cal">日程をカレンダーに入れる</button>`}
+ e.innerHTML=`<span>みんなで走る日　</span><span>${n===0?`きょうの朝${ran?`　もう${ran}人が走りました`:''}`:`次は ${jd(d)}の朝　${n===1?'あした':`あと${n}日`}`}</span>`}
 // 前の日にアプリを開いたら、1回だけお知らせを出す
 function meetNews(){const d=nextMeet();if(demo||!d||inDays(d)!==1||ls.get('meet',null)===d||!D.act.length)return false;ls.set('meet',d);
  $('dmeet').innerHTML=`<div class="gap"><p>${jd(d)}</p><h2><span>あしたの朝は</span><span>みんなで走る日！</span></h2><div class="avs">${D.act.slice(0,12).map(m=>av(m)).join('')}</div><p>${d===END?'<span>いよいよゴール予定の日。</span><span>さいごの朝を、みんなで走ろう！</span>':'<span>住んでいる場所はちがっても、</span><span>同じ朝にいっしょに走ろう。</span>'}</p><button data-close>あした走る！</button></div>`;$('dmeet').showModal();snd('hen');return true}
-function openCal(){const an=/Android/i.test(navigator.userAgent),pr=d=>{const x=dt(d);x.setDate(x.getDate()-1);return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')};
- const g=d=>'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'あしたの朝はAPEXみんなで走る日！',dates:pr(d)+'T200000/'+pr(d)+'T201000',ctz:'Asia/Tokyo',details:jd(d)+'の朝、それぞれの場所からみんなで走ります。'});
- $('dcal').innerHTML=`<div class="gap"><h2>みんなで走る日</h2><p>${an?'「入れる」を押すと、前の日の夜8時に「あしたは走る日」という予定が入ります。':'まとめて入れると、前の日の夜8時にカレンダーがお知らせします。'}</p>${an?'':'<a class="w" href="apex-run.ics">7日まとめて入れる</a>'}<ul>${MEETS.map(d=>`<li class="${inDays(d)<0?'past':''}"><span>${jd(d)}の朝${d===END?'　ゴール予定':''}</span>${an&&inDays(d)>0?`<a href="${esc(g(d))}" target="_blank" rel="noopener">入れる</a>`:''}</li>`).join('')}</ul><button class="ghost" data-close>とじる</button></div>`;$('dcal').showModal()}
 setInterval(()=>{if(!live||gliding||pend||document.hidden||document.querySelector('dialog[open]'))return;if(day!==today()){day=today();render(true);return}if(meetNews())return;if(shown>=Math.min(D.tot,GOAL)-.01)celebrate()},900);
 function celebrate(fresh){if(!live)return;const key=demo?'dseen':today()<START?'seenp':'seen';let seen=demo?(S.seen||=[]):ls.get(key,null);const got=SPOTS.slice(0,D.n).map(s=>s.id);
  if(seen===null){seen=got.slice(0,-1)}
@@ -471,7 +467,7 @@ $('picok').onclick=()=>{const o=document.createElement('canvas');o.width=o.heigh
 let delId=null;
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if('close'in x)b.closest('dialog').close();
- else if(x.v)show(x.v);else if(b.id==='log')openLog();else if(b.id==='addm'||x.act==='add')openMem();else if(x.act==='cal')openCal();else if(x.act==='demo')startDemo();
+ else if(x.v)show(x.v);else if(b.id==='log')openLog();else if(b.id==='addm'||x.act==='add')openMem();else if(x.act==='demo')startDemo();
  else if(x.act==='switch'){me=null;if(!demo)ls.set('me',null);show('me')}
  else if(x.iam){me=x.iam;if(!demo)ls.set('me',me);show('me')}
  else if(x.p){if(D.by[x.p])show('me',x.p)}else if(x.s&&b.classList.contains('tilt'))openSpot(x.s);
